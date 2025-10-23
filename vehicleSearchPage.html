@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Search Vehicles</title>
+  <link href="carRentalDatabase.css" rel="stylesheet">
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .row { margin: 8px 0; }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #f2f2f2; }
+    .actions button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h3>Search Vehicles</h3>
+
+  <div class="row">
+    <label>Type:</label>
+    <select id="vehicle_type">
+      <option value="">Any</option>
+      <option>Sedan</option>
+      <option>SUV</option>
+      <option>Truck</option>
+    </select>
+
+    <label style="margin-left:12px;">Make:</label>
+    <input id="make" placeholder="e.g., Honda" />
+
+    <label style="margin-left:12px;">Max Rate:</label>
+    <input id="max_rate" type="number" step="0.01" placeholder="e.g., 70.00" />
+
+    <button onclick="searchVehicles()" style="margin-left:12px;">Search</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Vehicle</th>
+        <th>Year</th>
+        <th>Rate</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th class="actions">Action</th>
+      </tr>
+    </thead>
+    <tbody id="results_body"></tbody>
+  </table>
+
+  <p style="margin-top:16px;">
+    <a href="rentalCompanyMainMenu.html">← Back to Main Menu</a>
+  </p>
+
+  <script>
+    async function searchVehicles() {
+      const type = document.getElementById('vehicle_type').value || '';
+      const maxRate = document.getElementById('max_rate').value || '';
+      const make = document.getElementById('make').value || '';
+      const params = new URLSearchParams();
+      if (type) params.set('type', type);
+      if (make) params.set('make', make);
+      if (maxRate) params.set('maxRate', maxRate);
+      params.set('status', 'AVAILABLE');
+
+      const res = await fetch('http://localhost:3001/api/vehicles?' + params.toString());
+      const rows = await res.json();
+
+      const tbody = document.getElementById('results_body');
+      tbody.innerHTML = '';
+      rows.forEach(v => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${v.vehicle_id}</td>
+          <td>${v.make} ${v.model}</td>
+          <td>${v.model_year}</td>
+          <td>$${Number(v.daily_rate).toFixed(2)}</td>
+          <td>${v.vehicle_type || ''}</td>
+          <td>${v.status}</td>
+          <td class="actions">
+            <button onclick="goCreateRental(${v.vehicle_id})">Rent</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function goCreateRental(vehicleId) {
+      // take user to the rental page with the vehicle preselected
+      window.location.href = 'createRental.html?vehicle_id=' + encodeURIComponent(vehicleId);
+    }
+
+    // do an initial search on load
+    searchVehicles();
+  </script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Customer Creation Form</title>
+    </head>
+
+    <body>
+        <link href="carRentalDatabase.css"
+            rel="stylesheet">
+
+        <style>
+            span {
+                color: red;
+            }
+
+            tr {
+                font-family: "Arial", Arial, serif;
+            }
+
+            td {
+                font-family: "Arial", Arial, serif;
+            }
+
+            p strong {
+                font-family: "Arial", Arial, serif;
+                font-weight: bold;
+                text-align: center;
+            }
+
+            h3 {
+                color: black;
+                font-family: "Arial", Arial, serif;
+                font-weight: bold;
+                text-align: center;
+            }
+        </style>
+
+        <h3>Customer Information:</h3>
+        <p><span>* </span><strong>Required field</strong></p>
+        <form id="customerForm" onsubmit="return validateAndSubmit(event)">
+            <table>
+                <tr>
+                    <td><span>* </span>First Name: </td>
+                    <td><input type="text" name="firstName" id="fname" maxlength="20" required></td>
+                </tr>
+                <tr>
+                    <td>- Last Name: </td>
+                    <td><input type="text" name="lastName" id="lname" maxlength="20"></td>
+                </tr>
+                <tr>
+                    <td>- User Name: </td>
+                    <td><input type="text" name="userName" id = "uname" maxlength="30"></td>
+                </tr>
+                <tr>
+                    <td>- Email Address: </td>
+                    <td><input type="email" name="emailAddress" id = "email" maxlength="100"></td>
+                </tr>
+                <tr>
+                    <td>- Phone Number: </td>
+                    <td><input type="tel" name="phoneNumber" id = "cPhone" pattern="\d{10}"></td>
+                </tr>
+                <tr>
+                    <td><span>* </span>Home Address: </td>
+                    <td><input type="text" name="custAddress" id="cAddr" required></td>
+                </tr>
+                <tr>
+                    <td>- Apartment Suite Number: </td>
+                    <td><input type="text" name="suiteNum" id = "cSuiteNum"></td>
+                </tr>
+                <tr>
+                    <td>- PO Box Number: </td>
+                    <td><input type="text" name="POBoxNum" id = "cPOBox" pattern="\d{5}" minlength="5" maxlength="5"></td>
+                </tr>
+                <tr>
+                    <td><span>* </span>City: </td>
+                    <td><input type="text" name="custCity" id="cCity" maxlength="20" required></td>
+                </tr>
+                <tr>
+                    <td>- State: </td>
+                    <td>
+                        <select name="stateCode" id="stCode">
+                            <option selected hidden value="">Select State Code</option>
+                            <option value="AL">Alabama</option>
+                            <option value="AK">Alaska</option>
+                            <option value="AZ">Arizona</option>
+                            <option value="AR">Arkansas</option>
+                            <option value="CA">California</option>
+                            <option value="CO">Colorado</option>
+                            <option value="CT">Connecticut</option>
+                            <option value="DE">Delaware</option>
+                            <option value="FL">Florida</option>
+                            <option value="GA">Georgia</option>
+                            <option value="HI">Hawaii</option>
+                            <option value="ID">Idaho</option>
+                            <option value="IL">Illinois</option>
+                            <option value="IN">Indiana</option>
+                            <option value="IO">Iowa</option>
+                            <option value="KS">Kansas</option>
+                            <option value="LA">Louisiana</option>
+                            <option value="ME">Maine</option>
+                            <option value="MD">Maryland</option>
+                            <option value="MA">Massachusetts</option>
+                            <option value="MI">Michigan</option>
+                            <option value="MN">Minnesota</option>
+                            <option value="MS">Mississippi</option>
+                            <option value="MO">Missouri</option>
+                            <option value="MT">Montana</option>
+                            <option value="NE">Nebraska</option>
+                            <option value="NV">Nevada</option>
+                            <option value="NH">New Hampshire</option>
+                            <option value="NJ">New Jersey</option>
+                            <option value="NM">New Mexico</option>
+                            <option value="NY">New York</option>
+                            <option value="NC">North Carolina</option>
+                            <option value="ND">North Dakota</option>
+                            <option value="OH">Ohio</option>
+                            <option value="OK">Oklahoma</option>
+                            <option value="OR">Oregon</option>
+                            <option value="PA">Pennsylvania</option>
+                            <option value="RI">Rhode Island</option>
+                            <option value="SC">South Carolina</option>
+                            <option value="SD">South Dakota</option>
+                            <option value="TN">Tennessee</option>
+                            <option value="TX">Texas</option>
+                            <option value="UT">Utah</option>
+                            <option value="VT">Vermont</option>
+                            <option value="VA">Virginia</option>
+                            <option value="WA">Washington</option>
+                            <option value="WV">West Virginia</option>
+                            <option value="WI">Wisconsin</option>
+                            <option value="WY">Wyoming</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span>* </span>Country: </td>
+                    <td>
+                        <select name="countryCode" id="coCode" required>
+                            <option selected hidden value="">Select Country Code</option>
+                            <option value="AR">Argentina</option>
+                            <option value="BO">Bolivia</option>
+                            <option value="BR">Brazil</option>
+                            <option value="CA">Canada</option>
+                            <option value="CH">Chile</option>
+                            <option value="CR">Costa Rica</option>
+                            <option value="GU">Guatemala</option>
+                            <option value="ME">Mexico</option>
+                            <option value="NI">Nicaragua</option>
+                            <option value="PE">Peru</option>
+                            <option value="US">United States</option>
+                            <option value="AU">Australia</option>
+                            <option value="BA">Bangladesh</option>
+                            <option value="CN">China</option>
+                            <option value="IN">India</option>
+                            <option value="JA">Japan</option>
+                            <option value="MA">Malaysia</option>
+                            <option value="NZ">New Zealand</option>
+                            <option value="TW">Taiwan</option>
+                            <option value="TH">Thailand</option>
+                            <option value="AS">Austria</option>
+                            <option value="EG">Egypt</option>
+                            <option value="FI">Finland</option>
+                            <option value="FR">France</option>
+                            <option value="GE">Germany</option>
+                            <option value="GR">Greece</option>
+                            <option value="HU">Hungary</option>
+                            <option value="IR">Iran</option>
+                            <option value="IQ">Iraq</option>
+                            <option value="IS">Israel</option>
+                            <option value="IT">Italy</option>
+                            <option value="KE">Kenya</option>
+                            <option value="KU">Kuwait</option>
+                            <option value="LI">Liberia</option>
+                            <option value="LB">Libya</option>
+                            <option value="MO">Morocco</option>
+                            <option value="NI">Nigeria</option>
+                            <option value="NO">Norway</option>
+                            <option value="PO">Poland</option>
+                            <option value="PG">Portugal</option>
+                            <option value="RW">Rwanda</option>
+                            <option value="RU">Russia</option>
+                            <option value="SU">Saudi-Arabia</option>
+                            <option value="SA">South-Africa</option>
+                            <option value="SP">Spain</option>
+                            <option value="SW">Sweden</option>
+                            <option value="SZ">Switzerland</option>
+                            <option value="UE">UAE</option>
+                            <option value="UR">Ukraine</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="YE">Yemen</option>
+                            <option value="ZI">Zimbabwe</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span>* </span>Region: </td>
+                    <td><input type="text" name="custRegion" id="cRegion" maxlength="20" required></td>
+                </tr>
+                <tr>
+                    <td>- Postal Code: </td>
+                    <td><input type="text" name="postalCode" id = "postCode" pattern="\d{5}" minlength="5" maxlength="5"></td>
+                </tr>
+                <tr>
+                    <td>- Zip Code: </td>
+                    <td><input type="text" name="zipCode" id = "zCode" pattern="\d{5}" minlength="5" maxlength="5"></td>
+                </tr>
+
+                <tr>
+                    <td>- Drivers License Number: </td>
+                    <td><input type="text" name="DLN" id = "dln" pattern="\d{12}" minlength="12" maxlength="12"></td>
+                </tr>
+                <tr>
+                    <td>- Credit/Debit Card Number: </td>
+                    <td><input type="text" name="CDCN" pattern="\d{16}" minlength="16" maxlength="16" id="credCardNum"></td>
+                </tr>
+                <tr>
+                    <td>- Birth Date: </td>
+                    <td><input type="date" name="birthDate" id = "bdate"></td>
+                </tr>
+                <tr>
+                    <td><span>* </span>Customer or Not? :</td>
+                    <td>
+                        <input type="radio" name="customer" value="Y" id="y" required>Yes
+                        <input type="radio" name="customer" value="N" id="n" required>No
+                    </td>
+                </tr>
+            </table>
+            <input type="submit" value="Submit">
+        </form>
+
+        <script>
+        // --- API helper: send to backend after validation passes ---
+            async function submitToApi(payload) {
+            const res = await fetch('http://localhost:3001/api/customers', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const out = await res.json();
+            if (!res.ok) throw new Error(out.error || 'Failed to save');
+            return out; // { customer_id, message }
+            }
+
+            // --- your existing validation, then POST, then redirect ---
+            async function validateAndSubmit(event) {
+            event.preventDefault(); // stop normal form submit/page reload
+
+            const firstName   = document.getElementById("fname").value.trim();
+            const lastName    = document.getElementById('lname').value.trim();
+            const userName    = document.getElementById('uname').value.trim();
+            const email       = document.getElementById('email').value.trim();
+            const phoneNumber = document.getElementById('cPhone').value.trim();
+            const homeAddress = document.getElementById('cAddr').value.trim();
+            const aptSuiteNum = document.getElementById('cSuiteNum').value.trim();
+            const POBoxNum    = document.getElementById('cPOBox').value.trim();
+            const custCity    = document.getElementById('cCity').value.trim();
+            const stateCode   = document.getElementById('stCode').value;
+            const custCountry = document.getElementById('coCode').value;
+            const custRegion  = document.getElementById('cRegion').value.trim();
+            const postalCode  = document.getElementById('postCode').value.trim();
+            const zipCode     = document.getElementById('zCode').value.trim();
+            const DLN         = document.getElementById('dln').value.trim();
+            const birthDate   = document.getElementById('bdate').value;
+            const yesOption   = document.getElementById('y');
+            const noOption    = document.getElementById('n');
+
+            const capitalizedPattern1 = /^[A-Z][a-z]*$/;
+            const capitalizedPattern2 = /^[A-Z][a-z]*([ -][A-Z][a-z]*)*$/;
+
+            // NOTE: this is your original fixed date rule.
+            // (DB enforces 18+; you can keep this if it’s required for the assignment.)
+            const birthDateObj = birthDate ? new Date(birthDate) : null;
+            const minAgeDate = new Date('2006-11-14');
+            if (birthDateObj && birthDateObj > minAgeDate) {
+                alert("Customer is too young to rent a vehicle.");
+                return false;
+            }
+
+            if (!capitalizedPattern1.test(firstName)) {
+                alert("First name must start with a capital letter.");
+                document.getElementById("fname").focus();
+                return false;
+            }
+
+            if (lastName && !capitalizedPattern1.test(lastName)) {
+                alert("Last name must start with a capital letter.");
+                document.getElementById("lname").focus();
+                return false;
+            }
+
+            if (!capitalizedPattern1.test(custCity)) {
+                alert("City must start with a capital letter.");
+                document.getElementById("cCity").focus();
+                return false;
+            }
+
+            if (!capitalizedPattern2.test(custRegion)) {
+                alert("Region must start with a capital letter.");
+                document.getElementById("cRegion").focus();
+                return false;
+            }
+
+            if (!firstName || !homeAddress || !custCity || !custCountry || !custRegion || (!yesOption.checked && !noOption.checked)) {
+                alert("Please fill out all required fields.");
+                return false;
+            }
+
+            // US requires a state
+            if (custCountry === "US" && !stateCode) {
+                alert("Please select a state when the United States is chosen.");
+                return false;
+            }
+
+            // Build address_line2 from suite + PO box (if provided)
+            const address2 = (aptSuiteNum && POBoxNum)
+                ? `${aptSuiteNum} | PO Box ${POBoxNum}`
+                : (aptSuiteNum || (POBoxNum ? `PO Box ${POBoxNum}` : null));
+
+            // Build payload expected by API
+            const payload = {
+                first_name: firstName,
+                last_name:  lastName || null,
+                user_name:  userName || null,
+                email:      email || null,
+                phone:      phoneNumber || null,
+                address_line1: homeAddress,
+                address_line2: address2,
+                city:       custCity,
+                state_code: stateCode || null,
+                country_code: custCountry,
+                region:     custRegion,
+                postal_code: postalCode || null,
+                zip_code:   zipCode || null,
+                drivers_license_no: DLN || null,
+                birth_date: birthDate || null
+            };
+
+            try {
+                const out = await submitToApi(payload);
+                alert('Customer created! ID: ' + out.customer_id);
+
+                // optional: reset form
+                document.getElementById('customerForm').reset();
+
+                // redirect AFTER successful save
+                window.location.href = "rentalCompanyMainMenu.html";
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+
+            return false; // keep preventing default submit
+            }
+
+            // Require state if US is selected
+            function checkStateRequirement() {
+            const countryCode = document.getElementById("coCode").value;
+            const stateCode = document.getElementById("stCode");
+            if (countryCode === "US") stateCode.setAttribute("required", "true");
+            else stateCode.removeAttribute("required");
+            }
+            document.getElementById("coCode").addEventListener("change", checkStateRequirement);
+
+            // Ensure the form uses our handler (keeps your onsubmit attribute working too)
+            document.getElementById("customerForm").onsubmit = validateAndSubmit;
+        </script>
+
+    </body>
+</html>
